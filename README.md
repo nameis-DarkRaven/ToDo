@@ -43,3 +43,4 @@ A to-do app for tracking tasks in all phases of life.
 - [ ] Color code tasks/events on calendar
 - [ ] Ability to jot down quick notes both related to tasks/events and on their own
 - [ ] Search for tasks with or without module filters using a search bar
+- [ ] Can make a task last more than one day, including nonconsecutive days
