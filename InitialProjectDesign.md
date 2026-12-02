@@ -32,6 +32,14 @@ flowchart LR
 |11/28|Rough web app completed. Only final tweaks left.|
 |12/5|Finished web app|
 
+### Updated Daily Goals
+|Date|Goal|
+|----|----|
+|12/2|Finished initial project UI design |
+|12/4|Have started coding|
+|12/8|Rough web app completed. Only final tweaks left.|
+|12/9|Finished web app - done by 3:30pm|
+
 
 ## Optional: rough UX sketches if applicable
 
