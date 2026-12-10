@@ -1,0 +1,2 @@
+.module-page[data-module="due-date-calendar"] .module-calendar-grid .today { background: var(--blue); color: white; border-radius: 6px; }
+.module-page[data-module="due-date-calendar"] .module-page-content { border-top: 3px solid #4269cf; }

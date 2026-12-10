@@ -1,0 +1,32 @@
+.day-calendar-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
+.day-calendar-heading .page-heading { font-size: 26px; }
+.day-calendar-toolbar { display: flex; gap: 7px; margin: 18px 0 12px; }
+.day-calendar-toolbar button { min-width: 36px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--muted); }
+.day-calendar-scroll { max-height: min(68vh,780px); overflow: auto; border: 1px solid var(--line); border-radius: 11px; background: var(--paper); }
+.day-calendar-grid { min-height: 1202px; display: grid; grid-template-columns: 65px minmax(300px,1fr); }
+.day-time-labels { display: grid; grid-template-rows: 50px repeat(24,48px); position: sticky; left: 0; z-index: 2; background: var(--paper); color: var(--muted); font-size: 10px; }
+.day-time-labels strong { display: flex; align-items: center; padding-left: 10px; border-bottom: 1px solid var(--line); font-size: 9px; }
+.day-time-labels span { padding: 4px 7px; border-top: 1px solid var(--line); text-align: right; }
+.day-time-lane { height: 1202px; position: relative; background: repeating-linear-gradient(to bottom,transparent 0,transparent 47px,var(--line) 47px,var(--line) 48px); }
+.day-time-event,.day-class-event { position: absolute; top: calc(50px + var(--day-start) * .8px); left: 8px; right: 8px; height: max(28px,calc(var(--day-duration) * .8px - 3px)); z-index: 1; display: flex; flex-direction: column; gap: 4px; overflow: hidden; padding: 7px 24px 7px 9px; border: 0; border-left: 4px solid var(--collection-color,var(--blue)); border-radius: 6px; background: color-mix(in srgb,var(--collection-color,var(--blue)) 15%,var(--paper)); color: var(--text); text-align: left; font-size: 11px; touch-action: none; }
+.day-class-event { border-left-color: #9160bb; background: color-mix(in srgb,#b98ad8 20%,var(--paper)); }
+.day-time-event strong,.day-time-event span,.day-class-event strong,.day-class-event span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.day-time-event span,.day-class-event span { color: var(--muted); font-size: 9px; }
+.day-time-event .calendar-event-resize { position: absolute; right: 0; bottom: 0; left: 0; height: 7px; cursor: ns-resize; }
+.day-calendar-task-list { margin-top: 20px; padding: 15px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
+.day-calendar-task-list h2 { margin: 0 0 10px; color: var(--text); font-size: 14px; }
+.day-task-row { width: 100%; min-height: 38px; display: grid; grid-template-columns: 7px minmax(0,1fr) auto; align-items: center; gap: 10px; padding: 7px 3px; border: 0; border-top: 1px solid var(--line); background: transparent; color: var(--text); text-align: left; font-size: 11px; }
+.day-task-row > i { width: 7px; height: 7px; border-radius: 50%; background: var(--collection-color); }
+.day-task-row small { color: var(--muted); font-size: 9px; }
+.day-calendar-empty { color: var(--muted); font-size: 11px; }
+.week-day-column > header[data-action],.class-day > header[data-action] { cursor: pointer; }
+.week-day-column > header[data-action]:hover,.class-day > header[data-action]:hover { background-color: color-mix(in srgb,var(--blue) 10%,var(--paper)); }
+.mini-day[data-action] { cursor: pointer; }
+.mini-day[data-action]:hover { border-radius: 5px; background: color-mix(in srgb,var(--blue) 10%,var(--paper)); }
+.overview-week-day > strong[data-action] { cursor: pointer; }
+.overview-week-day > strong[data-action]:hover { color: var(--blue); text-decoration: underline; }
+.today-date-label { padding: 0; border: 0; background: transparent; font: inherit; cursor: pointer; }
+.due-day[data-action] { cursor: pointer; }
+.due-day[data-action]:hover { background-color: color-mix(in srgb,var(--blue) 6%,var(--paper)); }
+.class-add-details > summary { display: inline-flex; align-items: center; }
+@media(max-width:620px) { .day-calendar-heading { align-items: flex-start; flex-direction: column; } .day-calendar-heading .page-heading { font-size: 22px; } }

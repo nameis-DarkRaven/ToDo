@@ -1,0 +1,9 @@
+.launch-page { min-height: 100vh; display: grid; place-items: center; background: #f5f7fc; text-align: center; }
+.launch-inner { transform: translateY(-1vh); }
+.launch-brand { display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 56px; font-weight: 700; letter-spacing: -2px; }
+.launch-mark { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 17px; background: var(--blue); color: white; }
+.launch-mark svg { width: 34px; height: 34px; }
+.launch-tagline { margin: 26px 0 25px; color: #697690; font-size: 18px; font-weight: 600; }
+.launch-subtext { color: #75819a; font-size: 13px; }
+.launch-enter { display: block; margin: 34px auto 0; padding: 12px 22px; border: 0; border-radius: 8px; background: var(--blue); color: white; font-weight: 650; animation: enter-fade .6s .35s both; }
+@keyframes enter-fade { from { opacity: 0; } to { opacity: 1; } }

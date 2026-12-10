@@ -1,0 +1,2 @@
+.module-page[data-module="do-date-calendar"] .module-calendar-grid .today { background: var(--blue); color: white; border-radius: 6px; }
+.module-page[data-module="do-date-calendar"] .module-page-content { border-top: 3px solid #7892df; }

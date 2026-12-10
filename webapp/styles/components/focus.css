@@ -1,0 +1,14 @@
+.focus-dialog { position: relative; }
+.focus-dialog .dialog-close { position: absolute; top: 13px; right: 13px; }
+.focus-dialog h2 { margin: 0 0 8px; font-size: 23px; }
+.focus-dialog .page-subheading { line-height: 1.5; }
+.focus-dialog form { display: grid; gap: 14px; margin-top: 24px; }
+.focus-dialog form > label:not(.focus-track-option) { display: grid; gap: 6px; color: var(--text); font-size: 12px; font-weight: 600; }
+.focus-dialog input:not([type=checkbox]),.focus-dialog select { width: 100%; padding: 10px 11px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--text); font: inherit; font-weight: 400; }
+.focus-track-option { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.focus-active-dialog { text-align: center; padding-top: 32px; padding-bottom: 30px; }
+.focus-active-dialog .focus-context { margin: 0; color: var(--muted); font-size: 12px; }
+.focus-countdown { display: block; margin: 26px 0 7px; color: var(--blue); font-size: clamp(54px,12vw,76px); font-weight: 650; letter-spacing: -4px; font-variant-numeric: tabular-nums; }
+.focus-status { margin: 0; color: var(--muted); font-size: 12px; }
+.focus-active-dialog .dialog-actions { justify-content: center; margin-top: 25px; }
+.overview-summary .focus-start-button { align-self: flex-start; padding: 3px 0; border: 0; background: transparent; color: var(--blue); font-size: 10px; font-weight: 650; cursor: pointer; }

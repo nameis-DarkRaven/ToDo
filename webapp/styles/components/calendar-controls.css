@@ -1,0 +1,12 @@
+.calendar-switcher { display: flex; gap: 6px; margin: 22px 0 16px; }
+.calendar-tab { min-width: 112px; padding: 11px 18px; border: 0; border-radius: 8px; background: #f2f5fa; font-size: 12px; font-weight: 600; }
+.calendar-tab.active { background: var(--blue); color: white; }
+.calendar-actions { display: flex; gap: 10px; margin-bottom: 22px; }
+.calendar-month-heading { display: flex; justify-content: space-between; align-items: center; margin: 20px 0 7px; }
+.calendar-month-heading h2 { margin: 0; font-size: 18px; }
+.month-controls { display: flex; align-items: center; gap: 8px; color: #687690; font-size: 11px; }
+.month-controls button { min-width: 30px; min-height: 30px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--text); }
+@media (max-width: 700px) {
+  .calendar-tab { flex: 1; min-width: 0; padding: 10px; }
+  .month-controls { gap: 5px; }
+}

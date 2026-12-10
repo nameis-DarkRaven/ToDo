@@ -1,0 +1,19 @@
+(() => {
+  const { escapeHtml } = window.ToDo.utils;
+  class HouseholdRoutinesPage {
+    render(workspace) {
+      const routines = workspace.routines || [];
+      const rows = routines.map((routine) => '<article class="routine-card"><div><small>' + (routine.oneOffDate ? 'ONE-TIME ROUTINE' : 'WEEKLY ROUTINE') + '</small><h2>' + escapeHtml(routine.title) + '</h2><p>' + (routine.oneOffDate ? escapeHtml(routine.oneOffDate) : (routine.weekdays || []).map((day) => ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][day]).join(' · ')) + (routine.time ? ' · ' + escapeHtml(routine.time) : ' · Flexible time') + '</p>' + (routine.endDate ? '<small>Repeats through ' + escapeHtml(routine.endDate) + '</small>' : '<small>No end date</small>') + '</div><button data-action="delete-routine" data-id="' + escapeHtml(routine.id) + '">Remove</button></article>').join("");
+      const nextDays = Array.from({length:7}, (_,i) => { const d=new Date(); d.setDate(d.getDate()+i); return d; });
+      const occurrences = routines.flatMap((routine) => {
+        const regular = nextDays.filter((day) => (((routine.weekdays || []).includes(day.getDay())) || routine.oneOffDate === dateKey(day)) && (!routine.endDate || dateKey(day) <= routine.endDate) && !routine.exceptions?.[dateKey(day)]).map((day) => ({routine, day, occurrenceDate: dateKey(day), time: routine.time || ""}));
+        const overrides = Object.entries(routine.overrides || {}).filter(([sourceDate, value]) => nextDays.some((day) => dateKey(day) === value.date) && !regular.some((item) => item.occurrenceDate === sourceDate)).map(([sourceDate, value]) => ({routine, day: new Date(value.date + "T12:00:00"), occurrenceDate: sourceDate, time: value.time || ""}));
+        return [...regular, ...overrides];
+      });
+      const upcoming = occurrences.sort((a,b) => a.day - b.day).map(({routine,day,occurrenceDate,time}) => '<article class="routine-occurrence"><span>' + new Intl.DateTimeFormat(undefined,{weekday:"short",month:"short",day:"numeric"}).format(day) + '</span><strong>' + escapeHtml(routine.title) + '</strong><small>' + (escapeHtml(time || "Flexible time")) + '</small><button data-action="edit-routine-occurrence" data-id="' + escapeHtml(routine.id) + '" data-date="' + escapeHtml(occurrenceDate) + '" data-time="' + escapeHtml(time) + '">Edit</button></article>').join("");
+      return '<div class="date-label">HOME / REPEATABLE PLANS</div><h1 class="page-heading">Household routines</h1><p class="page-subheading">Choose any days of the week, add a time, and decide when a routine stops repeating.</p><section class="routine-layout"><div><section class="routine-upcoming"><h2>This week</h2>' + (upcoming || '<p class="routine-empty">No routines scheduled in the next week.</p>') + '</section><div class="routine-list">' + (rows || '<p class="routine-empty">Your recurring routines will appear here.</p>') + '</div></div><form class="routine-form" data-form="save-routine"><h2>Add a routine</h2><label>Routine name<input name="title" placeholder="Kitchen reset" required></label><fieldset><legend>Repeat on (leave blank for one time)</legend><div class="weekday-picks">' + ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map((d, i) => '<label><input type="checkbox" name="weekdays" value="' + i + '"><span>' + d + '</span></label>').join("") + '</div></fieldset><div class="routine-form-grid"><label>Time (optional)<input type="time" name="time"></label><label>End date (optional)<input type="date" name="endDate"></label></div><p class="form-hint">When editing a scheduled instance, choose whether the change applies once or to every occurrence.</p><button class="button button-primary">Save routine</button></form></section>';
+    }
+  }
+  const dateKey = (date) => [date.getFullYear(),String(date.getMonth()+1).padStart(2,"0"),String(date.getDate()).padStart(2,"0")].join("-");
+  window.ToDo.HouseholdRoutinesPage = HouseholdRoutinesPage;
+})();

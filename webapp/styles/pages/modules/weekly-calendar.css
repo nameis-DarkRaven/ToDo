@@ -1,0 +1,5 @@
+.module-page[data-module="weekly-calendar"] .module-calendar-grid span { min-height: 82px; }
+.module-page[data-module="weekly-calendar"] .module-calendar-grid.weekly-calendar-grid span { min-height: 148px; }
+.module-page[data-module="weekly-calendar"] .weekly-calendar-grid strong { display: inline-block; margin-bottom: 8px; }
+.module-page[data-module="weekly-calendar"] .weekly-calendar-grid small { color: #586780; }
+.module-page[data-module="weekly-calendar"] .module-page-content { border-top: 3px solid #4269cf; }

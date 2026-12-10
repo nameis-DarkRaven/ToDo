@@ -1,0 +1,1 @@
+.week-event{max-height:calc((1440 - (var(--event-hour)*60 + var(--event-minute)))*.8px - 4px)}.day-time-event{max-height:calc((1440 - var(--day-start))*.8px - 3px)}.overview-calendar-event{max-height:calc((1440 - var(--event-start))*.8px - 3px)}

@@ -1,0 +1,6 @@
+.settings-panel { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 28px; padding: 22px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.settings-panel h2 { margin: 0 0 6px; font-size: 15px; }
+.settings-panel p { margin: 0 0 10px; color: var(--muted); font-size: 12px; }
+.settings-panel small { color: var(--muted); font-size: 10px; }
+.workspace-rename-form{width:100%;display:grid;grid-template-columns:minmax(180px,1fr) minmax(180px,300px) auto;align-items:center;gap:12px}.workspace-rename-form h2{margin:0 0 6px}.workspace-rename-form p{margin:0}.workspace-rename-form input{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--text)}.settings-danger{border-color:#e8c4c7}.button-danger{padding:10px 14px;border:1px solid #d88b92;border-radius:8px;background:#fff1f2;color:#a33343;font-weight:650;cursor:pointer}.visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media (max-width: 600px) { .settings-panel { align-items: flex-start; flex-direction: column; }.workspace-rename-form{grid-template-columns:1fr;width:100%} }

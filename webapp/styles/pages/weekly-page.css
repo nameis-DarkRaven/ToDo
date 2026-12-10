@@ -1,0 +1,29 @@
+.calendar-caption { margin: 0 0 14px; color: var(--muted); font-size: 12px; }
+.week-calendar-wrap { overflow-x: hidden; overflow-y: auto; max-height: calc(100vh - 260px); min-height: 400px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.weekly-grid { min-width: 0; display: grid; grid-template-columns: 54px repeat(7,minmax(0,1fr)); align-items: stretch; background: var(--paper); }
+.week-time-column { display: grid; grid-template-rows: 50px repeat(24,48px); color: var(--muted); font-size: 10px; }
+.week-time-column span { padding: 4px 7px; border-top: 1px solid var(--line); }
+.week-time-column .time-heading { display: flex; align-items: center; }
+.week-day-column { min-width: 0; border-left: 1px solid var(--line); }
+.week-day-column header { height: 50px; display: flex; flex-direction: column; gap: 3px; padding: 7px 9px; background: color-mix(in srgb,var(--paper) 93%,var(--line)); color: var(--muted); font-size: 10px; }
+.week-day-column header strong { color: var(--text); font-size: 14px; }
+.week-day-column header.today { background: color-mix(in srgb,var(--blue) 14%,var(--paper)); color: var(--blue); }
+.week-day-column header.today strong { color: var(--blue); }
+.week-day-events { position: relative; height: 1152px; background: repeating-linear-gradient(to bottom,transparent 0,transparent 47px,var(--line) 47px,var(--line) 48px); }
+.week-event { position: absolute; top: calc(var(--event-hour) * 48px + var(--event-minute) * .8px + 2px); left: 3px; right: 3px; height: max(28px,calc(var(--event-duration) * .8px - 4px)); z-index: 1; padding: 5px 6px 12px; overflow: hidden; border: 0; border-left: 3px solid var(--event-color,var(--blue)); border-radius: 4px; background: color-mix(in srgb,var(--event-color,var(--blue)) 16%,var(--paper)); color: var(--text); font-size: 10px; text-align: left; touch-action: none; cursor: grab; }
+.week-event:active { cursor: grabbing; }
+.week-class-event { position: absolute; top: calc(var(--event-hour) * 48px + var(--event-minute) * .8px + 2px); left: 3px; right: 3px; height: max(25px,calc(var(--event-duration) * .8px - 4px)); z-index: 1; display: block; padding: 5px 6px; overflow: hidden; border: 0; border-left: 3px solid #9160bb; border-radius: 4px; background: color-mix(in srgb,#b98ad8 20%,var(--paper)); color: var(--text); font-size: 9px; text-align: left; }
+.week-class-event strong,.week-class-event span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.week-class-event span { margin-top: 3px; color: var(--muted); font-size: 8px; }
+.week-event strong,.week-event span { display: block; }
+.week-event span { margin-top: 4px; color: var(--muted); }
+.weekly-day-tasks { min-height: 100px; padding: 9px 6px 12px; border-top: 2px solid var(--line); }
+.weekly-day-tasks h3 { margin: 0 0 7px; color: var(--muted); font-size: 9px; font-weight: 650; text-transform: uppercase; }
+.weekly-day-task { width: 100%; min-height: 25px; display: grid; grid-template-columns: 6px minmax(0,1fr); align-items: center; column-gap: 6px; padding: 4px 2px; border: 0; background: transparent; color: var(--text); text-align: left; font-size: 10px; touch-action: none; cursor: grab; }
+.weekly-day-task i { width: 5px; height: 5px; grid-row: span 2; border-radius: 50%; background: var(--task-color); }
+.weekly-day-task small { grid-column: 2; color: var(--muted); font-size: 9px; }
+.weekly-day-empty { color: var(--muted); font-size: 10px; }
+body[data-theme="midnight"] .weekly-day-tasks { border-color: var(--line); }
+body[data-theme="midnight"] .week-event { background: color-mix(in srgb,var(--event-color,var(--blue)) 24%,var(--paper)); color: var(--text); }
+body[data-theme="midnight"] .week-class-event { background: color-mix(in srgb,#b98ad8 24%,var(--paper)); color: var(--text); }
+@media (max-width: 700px) { .calendar-month-heading h2 { font-size: 15px; } .week-calendar-wrap { max-height: calc(100vh - 220px); } }
