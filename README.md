@@ -48,3 +48,4 @@ _? represents optional column in list_
 - [ ] Ability to jot down quick notes both related to tasks/events and on their own - partially complete; still need to allow a note to be connected to a task
 - [x] Search for tasks with or without module filters using a search bar
 - [x] Can make a task last more than one day, including nonconsecutive days
+- [ ] Enable or disable notifications for tasks (potentially per task, similar to Google calendar)
