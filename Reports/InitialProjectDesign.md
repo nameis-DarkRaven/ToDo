@@ -47,9 +47,11 @@ flowchart LR
 
 ## Optional: rough UX sketches if applicable
 
-![Light Mode Default](FigmaWireframes/WorkspaceDefaultLight.png)
-![Light Mode Module Library](FigmaWireframes/ModuleLibraryLight.png)
-![Light Mode Academic](FigmaWireframes/AcademicLight.png)
-![Dark Mode Default](FigmaWireframes/WorkspaceDefaultDark.png)
-![Dark Mode Module Library](FigmaWireframes/ModuleLibraryDark.png)
-![Dark Mode Academic](FigmaWireframes/AcademicDark.png)
+![Light Mode Default](../FigmaDesigns/FigmaWireframes/WorkspaceDefaultLight.png)
+![Light Mode Module Library](../FigmaDesigns/FigmaWireframes/ModuleLibraryLight.png)
+![Light Mode Academic](../FigmaDesigns/FigmaWireframes/AcademicLight.png)
+![Dark Mode Default](../FigmaDesigns/FigmaWireframes/WorkspaceDefaultDark.png)
+![Dark Mode Module Library](../FigmaDesigns/FigmaWireframes/ModuleLibraryDark.png)
+![Dark Mode Academic](../FigmaDesigns/FigmaWireframes/AcademicDark.png)
+
+[Figma](https://www.figma.com/design/HdHtwlUgD0DpDsdeIGIUsq/ToDo?node-id=0-1&t=Xfa9YxvCNt4JvHn2-1)
