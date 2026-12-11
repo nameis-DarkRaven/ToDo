@@ -10,7 +10,7 @@ ToDo is a personalizable, modular task management application designed to bring 
 
 ## Demo video or GIF
 
-<video src="./Demo1.mp4">
+[Demo](./Demo1.mp4)
 
 ## What did you learn? (at least 3 key learnings)
 
